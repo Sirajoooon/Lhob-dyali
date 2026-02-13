@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For Aya Zin Dyali ❤️</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ff758c, #ff7eb3);
+      color: white;
+      margin-top: 100px;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 42px;
+      position: relative;
+      z-index: 2;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 12px 30px;
+      margin: 20px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+      z-index: 2;
+      position: relative;
+    }
+
+    #yesBtn {
+      background-color: #ff2e63;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: white;
+      color: #ff2e63;
+      position: absolute;
+    }
+
+    #message {
+      font-size: 22px;
+      margin-top: 40px;
+      display: none;
+      padding: 0 30px;
+      line-height: 1.8;
+      z-index: 2;
+      position: relative;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .flower {
+      position: fixed;
+      top: -50px;
+      font-size: 24px;
+      animation: fall linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    .popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      color: #ff2e63;
+      padding: 30px;
+      border-radius: 20px;
+      font-size: 22px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      z-index: 3;
+    }
+
+    iframe {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Will You Be My Valentine, Aya Zin Dyali? 💖</h1>
+
+  <button id="yesBtn" onclick="showLove()">Yes ❤️</button>
+  <button id="noBtn">No 😢</button>
+
+  <div id="message">
+    Aya zin dyali 💕 <br><br>
+
+    From the first moment you entered my life, everything changed in the most beautiful way.  
+    The world feels softer, brighter, and warmer because you are in it.  
+
+    Your smile is my sunshine on cloudy days.  
+    Your voice is my favorite melody.  
+    Your presence alone is enough to calm my heart.  
+
+    With you, I feel safe. With you, I feel understood.  
+    With you, I feel like I found the person my soul was searching for all along.  
+
+    I promise to protect your heart the way I protect my own.  
+    I promise to stand beside you in happiness and in hard times.  
+    I promise to choose you every single day, without hesitation.  
+
+    You are not just my Valentine.  
+    You are my peace, my happiness, my future, and my forever.  
+
+    And no matter what happens in life, always remember one thing…  
+
+    <strong>nxedek nma7nek 💋❤️</strong>
+  </div>
+
+  <div class="popup" id="popup">
+    💖 You just made me the happiest person alive! 💖
+  </div>
+
+  <!-- YouTube Player (starts after click) -->
+  <iframe 
+    id="player"
+    src=""
+    allow="autoplay">
+  </iframe>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const popup = document.getElementById("popup");
+    const player = document.getElementById("player");
+
+    function moveButton() {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("click", function(e) {
+      e.preventDefault();
+      moveButton();
+    });
+
+    document.addEventListener("mousemove", function(e) {
+      const rect = noBtn.getBoundingClientRect();
+      const distance = Math.hypot(
+        e.clientX - (rect.left + rect.width / 2),
+        e.clientY - (rect.top + rect.height / 2)
+      );
+      if (distance < 100) moveButton();
+    });
+
+    function showLove() {
+      popup.style.display = "block";
+
+      // Start music AFTER click (this works)
+      player.src = "https://www.youtube.com/embed/kPa7bsKwL?autoplay=1&loop=1&playlist=kPa7bsKwL";
+
+      setTimeout(() => {
+        popup.style.display = "none";
+        document.getElementById("yesBtn").style.display = "none";
+        document.getElementById("noBtn").style.display = "none";
+        document.getElementById("message").style.display = "block";
+      }, 2000);
+    }
+
+    function createFlower() {
+      const flower = document.createElement("div");
+      flower.classList.add("flower");
+      flower.innerHTML = "🌸";
+      flower.style.left = Math.random() * 100 + "vw";
+      flower.style.animationDuration = (3 + Math.random() * 5) + "s";
+      document.body.appendChild(flower);
+      setTimeout(() => flower.remove(), 8000);
+    }
+
+    setInterval(createFlower, 300);
+  </script>
+
+</body>
+</html>
